@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Cup of English — İndir / Download</title>
+<meta name="description" content="İngilizce kelime çengel bulmacası. English word puzzles with clues in your language.">
+<style>
+  :root { --paper:#F6F0E1; --ink:#1D3F9A; --text:#2E2416; --soft:#7A6A50; --line:#EAE0C8; --accent:#D23B32; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--text); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 48px 18px 64px; text-align: center; }
+  h1 { color:var(--ink); font-size: 34px; margin: 0 0 6px; }
+  p { margin: 0 0 18px; color: var(--soft); }
+  .btns { display: flex; flex-direction: column; gap: 12px; margin: 28px 0; }
+  a.btn { display: block; padding: 14px 18px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; }
+  a.btn.alt { background: var(--ink); }
+  .note { font-size: 14px; border: 1px dashed var(--ink); border-radius: 12px; padding: 12px; color: var(--text); background: #FFFDF7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A Cup of English</h1>
+  <p>İngilizce kelime çengel bulmacası · English word puzzles</p>
+  <div class="btns">
+    <a class="btn" id="ios" href="https://apps.apple.com/app/id6818897298">App Store (iPhone, iPad)</a>
+    <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=com.cupofenglish.app">Google Play (Android)</a>
+  </div>
+  <p class="note">Davet kodunu uygulamada ana sayfadaki <strong>Arkadaşını davet et</strong> bölümüne gir.<br>
+  Enter your invite code under <strong>Invite a friend</strong> on the app's home screen.</p>
+</main>
+<script>
+  // telefondan açıldıysa doğrudan mağazaya git
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    var android = /Android/i.test(ua);
+    if (ios) location.replace(document.getElementById('ios').href);
+    else if (android) location.replace(document.getElementById('android').href);
+  })();
+</script>
+</body>
+</html>
