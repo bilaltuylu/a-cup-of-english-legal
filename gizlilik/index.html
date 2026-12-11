@@ -24,7 +24,7 @@
 
 <section id="tr">
 <h1>A Cup of English — Gizlilik Politikası</h1>
-<p class="meta">Yürürlük tarihi: 30 Kasım 2026 · Uygulamayı geliştiren: Bilal Tuylu (bireysel geliştirici)</p>
+<p class="meta">Yürürlük tarihi: 11 Aralık 2026 · Uygulamayı geliştiren: Bilal Tuylu (bireysel geliştirici)</p>
 
 <p>A Cup of English, ipuçları kendi dilinde, cevapları İngilizce olan bir çengel bulmaca uygulamasıdır. Bu sayfa, uygulamanın hangi verileri nasıl işlediğini açıklar. Kısaca: <strong>hesap ve kayıt yok; oyun ilerlemen yalnızca telefonunda durur.</strong> Uygulamada veri işleyen yalnızca şu hizmetler vardır: reklam hizmeti (Google AdMob), kullanım analizi (Google Analytics for Firebase), isteğe bağlı arkadaş daveti (Firebase Authentication ve Cloud Firestore) ve isteğe bağlı oyun hizmetleri (Android'de Google Play Oyunlar, iOS'ta Game Center).</p>
 
@@ -51,6 +51,7 @@
 <li>maskelenmiş IP adresinden türetilen yaklaşık konum (ülke/şehir düzeyinde).</li>
 </ul>
 <p>Analytics'i reklam kimliği toplamayacak şekilde ayarladık. Bu veriler seni uygulamalar arasında izlemek için kullanılmaz ve kimliğinle ilişkilendirilmez; aktarım sırasında şifrelenir, Google tarafından bizim adımıza işlenir ve 14 ay sonra silinir. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de analiz kimliği yalnızca uygulamanın gösterdiği Google izin formunda izin verirsen saklanır; kararını uygulamadaki "Gizlilik seçenekleri"nden değiştirebilirsin. Ayrıntılar: <a href="https://support.google.com/analytics/answer/11582702">Google Analytics'in topladığı veriler</a> ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</p>
+<p><strong>Reklam ölçümü (iOS, 1.4.2 sürümünden itibaren).</strong> Uygulamayı Google Ads'te tanıttığımızda, bir reklamın uygulama kurulumuna yol açıp açmadığını ölçmek için Google'ın cihaz üstü dönüşüm ölçümünü (Google Ads On-Device Conversion Measurement) kullanırız. Bu ölçüm, yukarıdaki analiz olaylarını (ör. ilk açılış) ve IP adresi, zaman damgası gibi cihaz sinyallerinden türetilen geçici, kimliksizleştirilmiş verileri kullanır; reklam kimliği kullanılmaz. Google'a göre eşleştirme cihazında yapılır ve seni tanımlayan bilgi cihazından çıkmaz. Bu özellik Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de çalışmaz. Ayrıntılar: <a href="https://support.google.com/google-ads/answer/12119136">Google Ads cihaz üstü dönüşüm ölçümü</a>.</p>
 
 <h2>4. Arkadaş daveti (Firebase)</h2>
 <p>Arkadaş daveti isteğe bağlıdır. Davet penceresini açtığında ya da bir arkadaşının kodunu girdiğinde uygulama, Google'ın <strong>Firebase Authentication</strong> hizmetinde senin için <strong>anonim bir kimlik</strong> oluşturur: rastgele bir kullanıcı kimliğidir, adın, e-postan, telefon numaran veya reklam kimliğinle ilişkilendirilmez. Bu kimlikle Google'ın <strong>Cloud Firestore</strong> veritabanında (Frankfurt, Almanya) şunlar saklanır:</p>
@@ -97,7 +98,7 @@
 
 <section id="en">
 <h1>A Cup of English — Privacy Policy</h1>
-<p class="meta">Effective date: November 30, 2026 · Developer: Bilal Tuylu (individual developer)</p>
+<p class="meta">Effective date: December 11, 2026 · Developer: Bilal Tuylu (individual developer)</p>
 
 <p>A Cup of English is an arrow-word puzzle app for learning English words, with clues in your language and answers in English. This page explains what data the app processes. In short: <strong>no account and no sign-up; your progress stays on your phone.</strong> The only services in the app that process data are: the ad service (Google AdMob), usage analytics (Google Analytics for Firebase), the optional friend invites (Firebase Authentication and Cloud Firestore) and the optional game services (Google Play Games on Android, Game Center on iOS).</p>
 
@@ -124,6 +125,7 @@
 <li>approximate location (country/city level) derived from a masked IP address.</li>
 </ul>
 <p>We configured Analytics not to collect advertising identifiers. This data is not used to track you across apps and is not linked to your identity; it is encrypted in transit, processed by Google on our behalf and deleted after 14 months. In the European Economic Area, the UK and Switzerland, the analytics identifier is stored only if you consent in the Google consent form shown by the app; you can change your choice under "Privacy options" in the app. Details: <a href="https://support.google.com/analytics/answer/11582702">data collected by Google Analytics</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p><strong>Ad measurement (iOS, from version 1.4.2).</strong> When we promote the app on Google Ads, we use Google's on-device conversion measurement (Google Ads On-Device Conversion Measurement) to measure whether an ad led to an app install. It uses the analytics events above (such as first open) and temporary, de-identified data derived from device signals such as IP address and timestamps; the advertising identifier is not used. According to Google, the matching happens on your device and no information that identifies you leaves it. This feature is not active in the European Economic Area, the United Kingdom and Switzerland. Details: <a href="https://support.google.com/google-ads/answer/12119136">Google Ads on-device conversion measurement</a>.</p>
 
 <h2>4. Friend invites (Firebase)</h2>
 <p>Friend invites are optional. When you open the invite window or enter a friend's code, the app creates an <strong>anonymous identifier</strong> for you in Google's <strong>Firebase Authentication</strong>: a random user ID that is not linked to your name, email, phone number or advertising ID. With this identifier, the following is stored in Google's <strong>Cloud Firestore</strong> database (Frankfurt, Germany):</p>
