@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Cup of English — İndir / Download</title>
-<meta name="description" content="İngilizce kelime çengel bulmacası. English word puzzles with clues in your language.">
+<meta name="description" content="İngilizce kelime çengel bulmacası. İpucu Türkçe, cevap İngilizce. English word puzzles with clues in your language.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Cup of English">
+<meta property="og:title" content="A Cup of English">
+<meta property="og:description" content="Çengel bulmaca: ipucu Türkçe, cevap İngilizce. · Crossword with clues in your language, answers in English.">
+<meta property="og:url" content="https://bilaltuylu.github.io/a-cup-of-english-legal/indir/">
+<meta property="og:image" content="https://bilaltuylu.github.io/a-cup-of-english-legal/indir/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Cup of English: İpucu Türkçe, cevap İngilizce.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --paper:#F6F0E1; --ink:#1D3F9A; --text:#2E2416; --soft:#7A6A50; --line:#EAE0C8; --accent:#D23B32; }
   * { box-sizing: border-box; }
@@ -23,20 +33,41 @@
   <h1>A Cup of English</h1>
   <p>İngilizce kelime çengel bulmacası · English word puzzles</p>
   <div class="btns">
-    <a class="btn" id="ios" href="https://apps.apple.com/app/id6818897298">App Store (iPhone, iPad)</a>
-    <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=com.cupofenglish.app">Google Play (Android)</a>
+    <a class="btn" id="ios" href="https://apps.apple.com/app/apple-store/id6818897298?pt=128800586&amp;ct=web_indir&amp;mt=8">App Store (iPhone, iPad)</a>
+    <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=com.cupofenglish.app&amp;referrer=utm_source%3Dweb%26utm_medium%3Dindir%26utm_campaign%3Dweb_indir">Google Play (Android)</a>
   </div>
   <p class="note">Davet kodunu uygulamada ana sayfadaki <strong>Arkadaşını davet et</strong> bölümüne gir.<br>
   Enter your invite code under <strong>Invite a friend</strong> on the app's home screen.</p>
 </main>
 <script>
-  // telefondan açıldıysa doğrudan mağazaya git
+  // Kaynak etiketi: ?k=ig gibi. Yalnız bu listedekiler geçer; yoksa ya da tanınmıyorsa web_indir.
+  // iOS: App Store kampanya bağlantısı (pt + ct), App Store Connect > Analiz > Kampanyalar'da görünür.
+  // Android: Play yönlendiren bilgisi (utm_*), Play Console > Mağaza girişi edinme raporunda görünür.
   (function () {
+    var KAYNAK = {
+      ig:     ['ig_bio',     'instagram', 'bio'],
+      fb:     ['fb_sayfa',   'facebook',  'sayfa'],
+      tt:     ['tt_bio',     'tiktok',    'bio'],
+      yt:     ['yt_kanal',   'youtube',   'kanal'],
+      davet:  ['app_davet',  'app',       'davet'],
+      duello: ['app_duello', 'app',       'duello'],
+      paylas: ['app_paylas', 'app',       'paylas']
+    };
+    var k = '';
+    var m = /[?&]k=([a-z]{1,12})(?:&|#|$)/.exec((location.search + location.hash).toLowerCase());
+    if (m && Object.prototype.hasOwnProperty.call(KAYNAK, m[1])) k = m[1];
+    var s = k ? KAYNAK[k] : ['web_indir', 'web', 'indir'];
+    var ios = 'https://apps.apple.com/app/apple-store/id6818897298?pt=128800586&ct=' + s[0] + '&mt=8';
+    var android = 'https://play.google.com/store/apps/details?id=com.cupofenglish.app&referrer=' +
+      encodeURIComponent('utm_source=' + s[1] + '&utm_medium=' + s[2] + '&utm_campaign=' + s[0]);
+    document.getElementById('ios').href = ios;
+    document.getElementById('android').href = android;
+    // telefondan açıldıysa doğrudan mağazaya git
     var ua = navigator.userAgent || '';
-    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
-    var android = /Android/i.test(ua);
-    if (ios) location.replace(document.getElementById('ios').href);
-    else if (android) location.replace(document.getElementById('android').href);
+    var isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    var isAndroid = /Android/i.test(ua);
+    if (isIos) location.replace(ios);
+    else if (isAndroid) location.replace(android);
   })();
 </script>
 </body>
