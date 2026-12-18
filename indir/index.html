@@ -34,7 +34,7 @@
   <p>İngilizce kelime çengel bulmacası · English word puzzles</p>
   <div class="btns">
     <a class="btn" id="ios" href="https://apps.apple.com/app/apple-store/id6818897298?pt=128800586&amp;ct=web_indir&amp;mt=8">App Store (iPhone, iPad)</a>
-    <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=com.cupofenglish.app&amp;referrer=utm_source%3Dweb%26utm_medium%3Dindir%26utm_campaign%3Dweb_indir">Google Play (Android)</a>
+    <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=com.cupofenglish.app&amp;utm_source=web&amp;utm_medium=indir&amp;utm_campaign=web_indir&amp;referrer=utm_source%3Dweb%26utm_medium%3Dindir%26utm_campaign%3Dweb_indir">Google Play (Android)</a>
   </div>
   <p class="note">Davet kodunu uygulamada ana sayfadaki <strong>Arkadaşını davet et</strong> bölümüne gir.<br>
   Enter your invite code under <strong>Invite a friend</strong> on the app's home screen.</p>
@@ -42,7 +42,7 @@
 <script>
   // Kaynak etiketi: ?k=ig gibi. Yalnız bu listedekiler geçer; yoksa ya da tanınmıyorsa web_indir.
   // iOS: App Store kampanya bağlantısı (pt + ct), App Store Connect > Analiz > Kampanyalar'da görünür.
-  // Android: Play yönlendiren bilgisi (utm_*), Play Console > Mağaza girişi edinme raporunda görünür.
+  // Android: utm_* Play Console > Mağaza girişi raporunun UTM kırılımında, referrer içindeki kopyası GA4 ilk açılış kaynağında görünür.
   (function () {
     var KAYNAK = {
       ig:     ['ig_bio',     'instagram', 'bio'],
@@ -58,8 +58,10 @@
     if (m && Object.prototype.hasOwnProperty.call(KAYNAK, m[1])) k = m[1];
     var s = k ? KAYNAK[k] : ['web_indir', 'web', 'indir'];
     var ios = 'https://apps.apple.com/app/apple-store/id6818897298?pt=128800586&ct=' + s[0] + '&mt=8';
-    var android = 'https://play.google.com/store/apps/details?id=com.cupofenglish.app&referrer=' +
-      encodeURIComponent('utm_source=' + s[1] + '&utm_medium=' + s[2] + '&utm_campaign=' + s[0]);
+    // utm_* hem doğrudan (Play Console UTM kırılımı) hem referrer içinde (yükleme yönlendireni, GA4) gider
+    var utm = 'utm_source=' + s[1] + '&utm_medium=' + s[2] + '&utm_campaign=' + s[0];
+    var android = 'https://play.google.com/store/apps/details?id=com.cupofenglish.app&' + utm +
+      '&referrer=' + encodeURIComponent(utm);
     document.getElementById('ios').href = ios;
     document.getElementById('android').href = android;
     // telefondan açıldıysa doğrudan mağazaya git
