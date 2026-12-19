@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Cup of English — Download</title>
+<!-- Japonca uygulama baglantisi buraya gelir (src/invite.ts). Simdilik /indir/en/ ile ayni Ingilizce onizleme; Japonca onizleme ancak ana dili Japonca biri onaylarsa eklenir (uygulama surumu gerekmez). Magaza betigi ve KAYNAK listesi /indir/ ile ayni tutulmali. -->
+<meta name="description" content="Crossword with clues in your language, answers in English.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Cup of English">
+<meta property="og:title" content="A Cup of English">
+<meta property="og:description" content="Crossword with clues in your language, answers in English.">
+<meta property="og:url" content="https://bilaltuylu.github.io/a-cup-of-english-legal/indir/ja/">
+<meta property="og:image" content="https://bilaltuylu.github.io/a-cup-of-english-legal/indir/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Cup of English: Clues in your language, answers in English.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --paper:#F6F0E1; --ink:#1D3F9A; --text:#2E2416; --soft:#7A6A50; --line:#EAE0C8; --accent:#D23B32; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--text); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 48px 18px 64px; text-align: center; }
+  h1 { color:var(--ink); font-size: 34px; margin: 0 0 6px; }
+  p { margin: 0 0 18px; color: var(--soft); }
+  .btns { display: flex; flex-direction: column; gap: 12px; margin: 28px 0; }
+  a.btn { display: block; padding: 14px 18px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; }
+  a.btn.alt { background: var(--ink); }
+  .note { font-size: 14px; border: 1px dashed var(--ink); border-radius: 12px; padding: 12px; color: var(--text); background: #FFFDF7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A Cup of English</h1>
+  <p>Crossword with clues in your language, answers in English.</p>
+  <div class="btns">
+    <a class="btn" id="ios" href="https://apps.apple.com/app/apple-store/id6818897298?pt=128800586&amp;ct=web_indir&amp;mt=8">App Store (iPhone, iPad)</a>
+    <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=com.cupofenglish.app&amp;utm_source=web&amp;utm_medium=indir&amp;utm_campaign=web_indir&amp;referrer=utm_source%3Dweb%26utm_medium%3Dindir%26utm_campaign%3Dweb_indir">Google Play (Android)</a>
+  </div>
+  <p class="note">Enter your invite code under <strong>Invite a friend</strong> on the app's home screen.</p>
+</main>
+<script>
+  // Kaynak etiketi: ?k=ig gibi. Yalnız bu listedekiler geçer; yoksa ya da tanınmıyorsa web_indir.
+  // iOS: App Store kampanya bağlantısı (pt + ct), App Store Connect > Analiz > Kampanyalar'da görünür.
+  // Android: utm_* Play Console > Mağaza girişi raporunun UTM kırılımında, referrer içindeki kopyası GA4 ilk açılış kaynağında görünür.
+  (function () {
+    var KAYNAK = {
+      ig:     ['ig_bio',     'instagram', 'bio'],
+      fb:     ['fb_sayfa',   'facebook',  'sayfa'],
+      tt:     ['tt_bio',     'tiktok',    'bio'],
+      yt:     ['yt_kanal',   'youtube',   'kanal'],
+      davet:  ['app_davet',  'app',       'davet'],
+      duello: ['app_duello', 'app',       'duello'],
+      paylas: ['app_paylas', 'app',       'paylas']
+    };
+    var k = '';
+    var m = /[?&]k=([a-z]{1,12})(?:&|#|$)/.exec((location.search + location.hash).toLowerCase());
+    if (m && Object.prototype.hasOwnProperty.call(KAYNAK, m[1])) k = m[1];
+    var s = k ? KAYNAK[k] : ['web_indir', 'web', 'indir'];
+    var ios = 'https://apps.apple.com/app/apple-store/id6818897298?pt=128800586&ct=' + s[0] + '&mt=8';
+    // utm_* hem doğrudan (Play Console UTM kırılımı) hem referrer içinde (yükleme yönlendireni, GA4) gider
+    var utm = 'utm_source=' + s[1] + '&utm_medium=' + s[2] + '&utm_campaign=' + s[0];
+    var android = 'https://play.google.com/store/apps/details?id=com.cupofenglish.app&' + utm +
+      '&referrer=' + encodeURIComponent(utm);
+    document.getElementById('ios').href = ios;
+    document.getElementById('android').href = android;
+    // telefondan açıldıysa doğrudan mağazaya git
+    var ua = navigator.userAgent || '';
+    var isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    var isAndroid = /Android/i.test(ua);
+    if (isIos) location.replace(ios);
+    else if (isAndroid) location.replace(android);
+  })();
+</script>
+</body>
+</html>
